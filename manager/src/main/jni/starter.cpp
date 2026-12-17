@@ -193,7 +193,6 @@ v_current = (uintptr_t) v + v_size - sizeof(char *); \
                 strerror(errno));
     }
 }
-
 static void start_server(const char *path, const char *main_class, const char *process_name) {
     int fds[2];
     if (pipe(fds) < 0) {
@@ -373,7 +372,6 @@ static int switch_cgroup(bool system_uid) {
     info("info: switch cgroup, moved this process in %d hierarchies\n", moved);
     return 0;
 }
-
 static int s_killed_count = 0;
 
 /**
@@ -492,6 +490,8 @@ int main(int argc, char *argv[]) {
             open_manager_log(self);
         }
     }
+
+    uid_t uid = getuid();
 
     se::init();
 
