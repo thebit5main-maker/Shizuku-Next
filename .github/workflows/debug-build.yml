@@ -38,7 +38,7 @@ jobs:
         run: |
           mkdir -p dist
           cp manager/build/outputs/apk/debug/*.apk dist/
-          cp -r manager/build/intermediates/cmake/debug/obj dist/so_files
+          find manager/build/intermediates/cxx -name "libshizuku.so" -exec cp --parents {} dist/ \;
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4
