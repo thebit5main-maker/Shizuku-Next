@@ -493,15 +493,6 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    uid_t uid = getuid();
-    // 1000 as well: the system uid is what the device exploits that start this server
-    // without root or adb give it, and refusing it here is what made "Start (system)"
-    // report success while the server quietly exited with EXIT_FATAL_UID.
-    if (uid != 0 && uid != 1000 && uid != 2000) {
-        perrorf("fatal: run Shizuku from non root/system/adb user (uid=%d).\n", uid);
-        exit(EXIT_FATAL_UID);
-    }
-
     se::init();
 
     // The system uid gets what root gets here: a process left in an app cgroup can be
